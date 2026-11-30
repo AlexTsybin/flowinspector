@@ -1,5 +1,8 @@
 package io.github.alextsybin.flowinspector
 
+import io.github.alextsybin.flowinspector.event.EventRecorder
+import io.github.alextsybin.flowinspector.event.FlowEvent
+import io.github.alextsybin.flowinspector.event.FlowEventType
 import kotlinx.coroutines.CancellationException
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.flow.Flow

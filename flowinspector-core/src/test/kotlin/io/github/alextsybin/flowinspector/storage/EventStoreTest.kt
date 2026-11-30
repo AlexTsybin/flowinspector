@@ -1,12 +1,13 @@
-package io.github.alextsybin.flowinspector
+package io.github.alextsybin.flowinspector.storage
 
+import io.github.alextsybin.flowinspector.event.FlowEvent
+import io.github.alextsybin.flowinspector.event.FlowEventType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.yield
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
+import org.junit.Assert
 import org.junit.Test
 
 class EventStoreTest {
@@ -25,9 +26,9 @@ class EventStoreTest {
 
         val snapshot = store.snapshot()
 
-        assertTrue(snapshot.events.isEmpty())
-        assertEquals(0L, snapshot.totalRecorded)
-        assertEquals(0L, snapshot.evictedCount)
+        Assert.assertTrue(snapshot.events.isEmpty())
+        Assert.assertEquals(0L, snapshot.totalRecorded)
+        Assert.assertEquals(0L, snapshot.evictedCount)
     }
 
     @Test
@@ -40,13 +41,13 @@ class EventStoreTest {
 
         val snapshot = store.snapshot()
 
-        assertEquals(
+        Assert.assertEquals(
             listOf(1L, 2L, 3L),
             snapshot.events.map { it.collectionId }
         )
 
-        assertEquals(3L, snapshot.totalRecorded)
-        assertEquals(0L, snapshot.evictedCount)
+        Assert.assertEquals(3L, snapshot.totalRecorded)
+        Assert.assertEquals(0L, snapshot.evictedCount)
     }
 
     @Test
@@ -59,13 +60,13 @@ class EventStoreTest {
 
         val snapshot = store.snapshot()
 
-        assertEquals(
+        Assert.assertEquals(
             listOf(3L, 4L, 5L),
             snapshot.events.map { it.collectionId }
         )
 
-        assertEquals(5L, snapshot.totalRecorded)
-        assertEquals(2L, snapshot.evictedCount)
+        Assert.assertEquals(5L, snapshot.totalRecorded)
+        Assert.assertEquals(2L, snapshot.evictedCount)
     }
 
     @Test
@@ -79,14 +80,14 @@ class EventStoreTest {
         store.record(event(2))
         store.record(event(3))
 
-        assertEquals(
+        Assert.assertEquals(
             listOf(1L),
             before.events.map { it.collectionId }
         )
 
-        assertEquals(1L, before.totalRecorded)
+        Assert.assertEquals(1L, before.totalRecorded)
 
-        assertEquals(
+        Assert.assertEquals(
             listOf(2L, 3L),
             store.snapshot().events.map {
                 it.collectionId
@@ -105,25 +106,25 @@ class EventStoreTest {
 
         val snapshot = store.snapshot()
 
-        assertTrue(snapshot.events.isEmpty())
-        assertEquals(0L, snapshot.totalRecorded)
-        assertEquals(0L, snapshot.evictedCount)
+        Assert.assertTrue(snapshot.events.isEmpty())
+        Assert.assertEquals(0L, snapshot.totalRecorded)
+        Assert.assertEquals(0L, snapshot.evictedCount)
     }
 
     @Test
     fun `revision changes after every modification`() {
         val store = EventStore()
 
-        assertEquals(0L, store.revision.value)
+        Assert.assertEquals(0L, store.revision.value)
 
         store.record(event(1))
-        assertEquals(1L, store.revision.value)
+        Assert.assertEquals(1L, store.revision.value)
 
         store.record(event(2))
-        assertEquals(2L, store.revision.value)
+        Assert.assertEquals(2L, store.revision.value)
 
         store.clear()
-        assertEquals(3L, store.revision.value)
+        Assert.assertEquals(3L, store.revision.value)
     }
 
     @Test(expected = IllegalArgumentException::class)
@@ -154,19 +155,19 @@ class EventStoreTest {
 
             val snapshot = store.snapshot()
 
-            assertEquals(100, snapshot.events.size)
+            Assert.assertEquals(100, snapshot.events.size)
 
-            assertEquals(
+            Assert.assertEquals(
                 10_000L,
                 snapshot.totalRecorded
             )
 
-            assertEquals(
+            Assert.assertEquals(
                 9_900L,
                 snapshot.evictedCount
             )
 
-            assertEquals(
+            Assert.assertEquals(
                 100,
                 snapshot.events
                     .map { it.collectionId }
@@ -174,7 +175,7 @@ class EventStoreTest {
                     .size
             )
 
-            assertEquals(
+            Assert.assertEquals(
                 10_000L,
                 store.revision.value
             )
@@ -197,11 +198,11 @@ class EventStoreTest {
                 repeat(1_000) {
                     val snapshot = store.snapshot()
 
-                    assertTrue(
+                    Assert.assertTrue(
                         snapshot.events.size <= 100
                     )
 
-                    assertEquals(
+                    Assert.assertEquals(
                         snapshot.totalRecorded,
                         snapshot.events.size.toLong() +
                                 snapshot.evictedCount
@@ -213,7 +214,7 @@ class EventStoreTest {
 
             joinAll(writer, reader)
 
-            assertEquals(
+            Assert.assertEquals(
                 10_000L,
                 store.snapshot().totalRecorded
             )

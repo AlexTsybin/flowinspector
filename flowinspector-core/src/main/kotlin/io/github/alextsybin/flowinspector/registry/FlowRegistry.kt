@@ -1,4 +1,7 @@
-package io.github.alextsybin.flowinspector
+package io.github.alextsybin.flowinspector.registry
+
+import io.github.alextsybin.flowinspector.event.FlowEvent
+import io.github.alextsybin.flowinspector.event.FlowEventType
 
 class FlowRegistry {
 

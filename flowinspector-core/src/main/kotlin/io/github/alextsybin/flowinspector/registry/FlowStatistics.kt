@@ -1,4 +1,4 @@
-package io.github.alextsybin.flowinspector
+package io.github.alextsybin.flowinspector.registry
 
 data class FlowStatistics(
     val flowId: Long,

@@ -1,7 +1,7 @@
-package io.github.alextsybin.flowinspector
+package io.github.alextsybin.flowinspector.storage
 
+import io.github.alextsybin.flowinspector.event.FlowEvent
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 

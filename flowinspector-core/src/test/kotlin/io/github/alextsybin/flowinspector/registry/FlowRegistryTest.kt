@@ -1,10 +1,13 @@
-package io.github.alextsybin.flowinspector
+package io.github.alextsybin.flowinspector.registry
 
+import io.github.alextsybin.flowinspector.event.FlowEvent
+import io.github.alextsybin.flowinspector.event.FlowEventType
+import io.github.alextsybin.flowinspector.storage.EventStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.*
+import org.junit.Assert
 import org.junit.Test
 
 class FlowRegistryTest {
@@ -45,13 +48,13 @@ class FlowRegistryTest {
 
         val stats = requireNotNull(registry.snapshot(1L))
 
-        assertEquals(1L, stats.totalCollections)
-        assertEquals(0, stats.activeCollections)
-        assertEquals(1, stats.peakConcurrentCollections)
-        assertEquals(1L, stats.totalEmissions)
-        assertEquals(1L, stats.completedCollections)
+        Assert.assertEquals(1L, stats.totalCollections)
+        Assert.assertEquals(0, stats.activeCollections)
+        Assert.assertEquals(1, stats.peakConcurrentCollections)
+        Assert.assertEquals(1L, stats.totalEmissions)
+        Assert.assertEquals(1L, stats.completedCollections)
 
-        assertEquals(
+        Assert.assertEquals(
             1_500_000_000L,
             stats.averageCompletedDurationNanos
         )
@@ -71,11 +74,11 @@ class FlowRegistryTest {
 
         val stats = requireNotNull(registry.snapshot(1L))
 
-        assertEquals(3L, stats.totalCollections)
-        assertEquals(1, stats.activeCollections)
-        assertEquals(3, stats.peakConcurrentCollections)
-        assertEquals(1L, stats.completedCollections)
-        assertEquals(1L, stats.cancelledCollections)
+        Assert.assertEquals(3L, stats.totalCollections)
+        Assert.assertEquals(1, stats.activeCollections)
+        Assert.assertEquals(3, stats.peakConcurrentCollections)
+        Assert.assertEquals(1L, stats.completedCollections)
+        Assert.assertEquals(1L, stats.cancelledCollections)
     }
 
     @Test
@@ -85,7 +88,7 @@ class FlowRegistryTest {
 
         registry.record(event(FlowEventType.COMPLETED, 99))
 
-        assertNull(registry.snapshot(1L))
+        Assert.assertNull(registry.snapshot(1L))
 
         registry.record(event(FlowEventType.STARTED, 1))
         registry.record(event(FlowEventType.STARTED, 1))
@@ -97,10 +100,10 @@ class FlowRegistryTest {
 
         val stats = requireNotNull(registry.snapshot(1L))
 
-        assertEquals(1L, stats.totalCollections)
-        assertEquals(1L, stats.completedCollections)
-        assertEquals(0, stats.activeCollections)
-        assertEquals(0L, stats.totalEmissions)
+        Assert.assertEquals(1L, stats.totalCollections)
+        Assert.assertEquals(1L, stats.completedCollections)
+        Assert.assertEquals(0, stats.activeCollections)
+        Assert.assertEquals(0L, stats.totalEmissions)
     }
 
     @Test
@@ -134,10 +137,10 @@ class FlowRegistryTest {
 
         val stats = requireNotNull(registry.snapshot(1L))
 
-        assertEquals(2L, stats.completedCollections)
-        assertEquals(1L, stats.failedCollections)
+        Assert.assertEquals(2L, stats.completedCollections)
+        Assert.assertEquals(1L, stats.failedCollections)
 
-        assertEquals(
+        Assert.assertEquals(
             1_500_000_000L,
             stats.averageCompletedDurationNanos
         )
@@ -160,14 +163,14 @@ class FlowRegistryTest {
             event(FlowEventType.COMPLETED, flowId = 1)
         )
 
-        assertEquals(2, registry.snapshot().size)
+        Assert.assertEquals(2, registry.snapshot().size)
 
-        assertEquals(
+        Assert.assertEquals(
             0,
             registry.snapshot(1L)?.activeCollections
         )
 
-        assertEquals(
+        Assert.assertEquals(
             1,
             registry.snapshot(2L)?.activeCollections
         )
@@ -190,10 +193,10 @@ class FlowRegistryTest {
             record(event(FlowEventType.EMISSION))
         }
 
-        assertEquals(3, store.snapshot().events.size)
-        assertEquals(98L, store.snapshot().evictedCount)
+        Assert.assertEquals(3, store.snapshot().events.size)
+        Assert.assertEquals(98L, store.snapshot().evictedCount)
 
-        assertTrue(
+        Assert.assertTrue(
             store.snapshot().events.none {
                 it.type == FlowEventType.STARTED
             }
@@ -201,8 +204,8 @@ class FlowRegistryTest {
 
         val stats = requireNotNull(registry.snapshot(1L))
 
-        assertEquals(1, stats.activeCollections)
-        assertEquals(100L, stats.totalEmissions)
+        Assert.assertEquals(1, stats.activeCollections)
+        Assert.assertEquals(100L, stats.totalEmissions)
     }
 
     @Test
@@ -237,19 +240,19 @@ class FlowRegistryTest {
 
             val stats = requireNotNull(registry.snapshot(1L))
 
-            assertEquals(1_000L, stats.totalCollections)
-            assertEquals(1_000L, stats.completedCollections)
-            assertEquals(10_000L, stats.totalEmissions)
-            assertEquals(0, stats.activeCollections)
+            Assert.assertEquals(1_000L, stats.totalCollections)
+            Assert.assertEquals(1_000L, stats.completedCollections)
+            Assert.assertEquals(10_000L, stats.totalEmissions)
+            Assert.assertEquals(0, stats.activeCollections)
 
-            assertTrue(
+            Assert.assertTrue(
                 stats.peakConcurrentCollections in 1..1_000
             )
         }
 
     private fun assertInvariants(stats: FlowStatistics) {
 
-        assertEquals(
+        Assert.assertEquals(
             stats.totalCollections,
             stats.activeCollections.toLong() +
                     stats.completedCollections +
@@ -257,14 +260,14 @@ class FlowRegistryTest {
                     stats.failedCollections
         )
 
-        assertTrue(stats.activeCollections >= 0)
+        Assert.assertTrue(stats.activeCollections >= 0)
 
-        assertTrue(
+        Assert.assertTrue(
             stats.peakConcurrentCollections >=
                     stats.activeCollections
         )
 
-        assertTrue(
+        Assert.assertTrue(
             stats.totalCollections >=
                     stats.peakConcurrentCollections
         )

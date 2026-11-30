@@ -1,7 +1,7 @@
 package io.github.alextsybin.flowinspector.playground
 
-import io.github.alextsybin.flowinspector.EventStore
-import io.github.alextsybin.flowinspector.FlowRegistry
+import io.github.alextsybin.flowinspector.storage.EventStore
+import io.github.alextsybin.flowinspector.registry.FlowRegistry
 
 object PlaygroundInspector {
 

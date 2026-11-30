@@ -1,5 +1,7 @@
 package io.github.alextsybin.flowinspector
 
+import io.github.alextsybin.flowinspector.event.FlowEvent
+import io.github.alextsybin.flowinspector.event.FlowEventType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation

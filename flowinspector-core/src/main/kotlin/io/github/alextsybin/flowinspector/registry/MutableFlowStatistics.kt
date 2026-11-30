@@ -1,4 +1,4 @@
-package io.github.alextsybin.flowinspector
+package io.github.alextsybin.flowinspector.registry
 
 internal class MutableFlowStatistics(
     val flowId: Long,

@@ -1,4 +1,4 @@
-package io.github.alextsybin.flowinspector
+package io.github.alextsybin.flowinspector.event
 
 enum class FlowEventType {
     STARTED,

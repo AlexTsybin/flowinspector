@@ -1,4 +1,4 @@
-package io.github.alextsybin.flowinspector.playground
+package io.github.alextsybin.flowinspector.playground.scenarios.duplicate
 
 import android.util.Log
 import kotlinx.coroutines.delay

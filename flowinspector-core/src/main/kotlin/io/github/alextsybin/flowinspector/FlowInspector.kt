@@ -1,5 +1,8 @@
 package io.github.alextsybin.flowinspector
 
+import io.github.alextsybin.flowinspector.event.EventRecorder
+import io.github.alextsybin.flowinspector.event.FlowEvent
+
 object FlowInspector {
 
     @Volatile

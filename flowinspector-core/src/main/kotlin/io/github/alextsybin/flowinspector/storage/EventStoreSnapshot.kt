@@ -1,4 +1,6 @@
-package io.github.alextsybin.flowinspector
+package io.github.alextsybin.flowinspector.storage
+
+import io.github.alextsybin.flowinspector.event.FlowEvent
 
 data class EventStoreSnapshot(
     val events: List<FlowEvent>,
